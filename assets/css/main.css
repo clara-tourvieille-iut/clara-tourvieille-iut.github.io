@@ -1,0 +1,842 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ==============================
+   IDENTITÉ VISUELLE
+================================ */
+
+:root {
+    --beige: #f5e9d0;
+    --beige-clair: #fffaf1;
+    --beige-fonce: #ead9b9;
+    --bordeaux: #8C2E3E;
+    --rose: #da6c81;
+    --texte: #392b2c;
+    --texte-clair: #766365;
+    --blanc: #fffdf9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--beige);
+    color: var(--texte);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   STRUCTURE GÉNÉRALE
+================================ */
+
+#wrapper {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+h1, h2, h3, h4 {
+    color: var(--bordeaux);
+    font-family: 'Playfair Display', serif;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 20px;
+    color: var(--texte-clair);
+}
+
+a {
+    color: var(--bordeaux);
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+a:hover {
+    color: var(--rose);
+}
+
+.eyebrow {
+    color: var(--rose);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   BOUTONS
+================================ */
+
+.button {
+    display: inline-block;
+    background: var(--bordeaux);
+    color: var(--blanc);
+    padding: 13px 27px;
+    border-radius: 40px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--bordeaux);
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(140,46,62,.18);
+}
+
+.button.small {
+    padding: 9px 18px;
+    font-size: .7rem;
+}
+
+/* ==============================
+   INTRODUCTION
+================================ */
+
+#intro {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 9%;
+    margin: 30px 0;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(218,108,129,.16), transparent 30%),
+        linear-gradient(135deg, var(--beige-clair), var(--beige));
+    box-shadow: 0 15px 40px rgba(83,37,43,.08);
+}
+
+#intro p {
+    max-width: 700px;
+    font-size: 1.05rem;
+}
+
+#intro .eyebrow {
+    color: var(--bordeaux);
+}
+
+/* ==============================
+   EN-TÊTE
+================================ */
+
+#header {
+    text-align: center;
+    padding: 25px 0;
+}
+
+#header .logo {
+    color: var(--bordeaux);
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.language-switch {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   MENU DE NAVIGATION
+================================ */
+
+#nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 25px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    background: var(--beige-clair);
+    box-shadow: 0 8px 25px rgba(83,37,43,.06);
+}
+
+#nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+#nav a {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 30px;
+    color: var(--texte-clair);
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#nav a:hover,
+#nav .active a {
+    background: var(--bordeaux);
+    color: white;
+}
+
+/* ==============================
+   CONTENU PRINCIPAL
+================================ */
+
+#main {
+    overflow: hidden;
+    border-radius: 25px;
+    background: var(--beige-clair);
+    box-shadow: 0 15px 40px rgba(83,37,43,.08);
+}
+
+.featured,
+.conclusion {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.featured > p,
+.conclusion > p {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.date {
+    color: var(--rose);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ==============================
+   IMAGES
+================================ */
+
+.image {
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    margin: 30px 0;
+}
+
+.image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .5s ease;
+}
+
+.image:hover img {
+    transform: scale(1.025);
+}
+
+.image.main img {
+    max-height: 500px;
+    object-fit: cover;
+}
+
+/* ==============================
+   CARTES CV ET LETTRE
+================================ */
+
+.posts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.posts article {
+    padding: 50px;
+    border-top: 1px solid rgba(140,46,62,.15);
+}
+
+.posts article:first-child {
+    border-right: 1px solid rgba(140,46,62,.15);
+}
+
+.posts article .image {
+    margin: 25px 0;
+}
+
+.posts article .image img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.posts article .button {
+    margin-top: 10px;
+}
+
+.document-preview {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    border: 1px dashed rgba(140,46,62,.3);
+    border-radius: 18px;
+    background: #f8eddb;
+    color: var(--bordeaux);
+    font-weight: 700;
+}
+
+.pdf-icon {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--bordeaux);
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* ==============================
+   PIED DE PAGE
+================================ */
+
+#footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 55px;
+    margin-top: 35px;
+    border-radius: 22px;
+    background: var(--beige-fonce);
+}
+
+#footer p {
+    font-size: .95rem;
+}
+
+#footer h3 {
+    margin-top: 25px;
+}
+
+#footer h3:first-child {
+    margin-top: 0;
+}
+
+.footer-info {
+    padding-left: 35px;
+    border-left: 1px solid rgba(140,46,62,.2);
+}
+
+/* ==============================
+   COPYRIGHT
+================================ */
+
+#copyright {
+    padding: 35px 0 45px;
+    color: var(--texte-clair);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ==============================
+   AUTRES PAGES DU SITE
+================================ */
+
+#main > article,
+#main > section {
+    border-top: 1px solid rgba(140,46,62,.15);
+}
+
+#main > article:first-child,
+#main > section:first-child {
+    border-top: none;
+}
+
+#main .post {
+    padding: 65px 8%;
+}
+
+#main .post header.major {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+#main .post p {
+    margin-bottom: 20px;
+}
+
+#main .image.left {
+    float: left;
+    max-width: 40%;
+    margin: 0 30px 20px 0;
+}
+
+#main .image.right {
+    float: right;
+    max-width: 40%;
+    margin: 0 0 20px 30px;
+}
+
+#main::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Tableaux */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid rgba(140,46,62,.15);
+    text-align: left;
+}
+
+th {
+    color: var(--bordeaux);
+}
+
+tr:nth-child(even) {
+    background: rgba(234,217,185,.25);
+}
+
+/* Formulaires */
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(140,46,62,.25);
+    border-radius: 10px;
+    background: var(--beige-clair);
+    color: var(--texte);
+    font-family: 'DM Sans', sans-serif;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--bordeaux);
+    box-shadow: 0 0 0 3px rgba(140,46,62,.08);
+}
+
+/* ==============================
+   RESPONSIVE - TABLETTES
+================================ */
+
+@media screen and (max-width: 900px) {
+
+    #wrapper {
+        width: 94%;
+    }
+
+    #nav {
+        justify-content: center;
+    }
+
+    #footer {
+        gap: 25px;
+        padding: 35px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVE - TÉLÉPHONES
+================================ */
+
+@media screen and (max-width: 650px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    #wrapper {
+        width: 94%;
+    }
+
+    #intro {
+        min-height: auto;
+        padding: 65px 25px;
+        margin: 12px 0 25px;
+    }
+
+    #intro h1 {
+        font-size: 3.5rem;
+    }
+
+    #header .logo {
+        font-size: 2rem;
+    }
+
+    #nav {
+        flex-direction: column;
+    }
+
+    #nav ul {
+        justify-content: center;
+    }
+
+    .featured,
+    .conclusion {
+        padding: 45px 25px;
+    }
+
+    .posts {
+        grid-template-columns: 1fr;
+    }
+
+    .posts article {
+        padding: 35px 25px;
+    }
+
+    .posts article:first-child {
+        border-right: none;
+    }
+
+    #footer {
+        grid-template-columns: 1fr;
+        padding: 30px 25px;
+    }
+
+    .footer-info {
+        padding: 25px 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(140,46,62,.2);
+    }
+
+    .button {
+        max-width: 100%;
+    }
+}
+
+
+}
+
+
+/* Alignement des rubriques CV et lettre */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.posts article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.posts article .document-preview {
+    width: 100%;
+    min-height: 220px;
+}
+
+.posts article > p:not(.eyebrow) {
+    min-height: 85px;
+}
+
+.posts article .button {
+    margin-top: auto;
+}
+
+
+@media screen and (max-width: 650px) {
+    .posts {
+        grid-template-columns: 1fr;
+    }
+
+    .posts article > p:not(.eyebrow) {
+        min-height: 0;
+    }
+}
+
+
+/* =====================================
+   AJUSTEMENTS FINAUX - ACCUEIL
+===================================== */
+
+
+/* ALIGNEMENT CV ET LETTRE */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.posts article {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* Même hauteur pour les titres */
+.posts article h2 {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+}
+
+/* Même hauteur pour les aperçus PDF */
+.posts article .document-preview {
+    width: 100%;
+    height: 200px;
+    min-height: 200px;
+    margin: 20px 0;
+}
+
+/* Même hauteur pour les descriptions */
+.posts article > p:not(.eyebrow) {
+    min-height: 100px;
+}
+
+/* Boutons alignés en bas */
+.posts article .button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 650px) {
+    .featured .image.main {
+        width: 90%;
+    }
+
+    .featured .image.main img {
+        height: 210px;
+    }
+
+    .posts {
+        grid-template-columns: 1fr;
+    }
+
+    .posts article h2,
+    .posts article > p:not(.eyebrow) {
+        min-height: 0;
+    }
+}
+
+/* PHOTO DE PRESENTATION */
+.featured .image.main {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.featured .image.main img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+@media screen and (max-width: 650px) {
+    .featured .image.main {
+        max-width: 230px;
+    }
+}
+
+
+/* Réduction de la photo sur la page d'accueil française */
+.featured .image.main {
+    width: 100%;
+    max-width: 180px;
+    margin: 25px auto;
+}
+
+.featured .image.main img {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+
+body #main .featured a.image.main {
+    width: 150px !important;
+    max-width: 150px !important;
+    height: auto !important;
+    margin: 25px auto !important;
+}
+
+body #main .featured a.image.main img {
+    width: 150px !important;
+    max-width: 150px !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+
+body #main .featured a.image.main {
+    width: 220px !important;
+    max-width: 220px !important;
+    height: auto !important;
+    margin: 25px auto !important;
+}
+
+body #main .featured a.image.main img {
+    width: 220px !important;
+    max-width: 220px !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+
+/* Vidéo de présentation */
+.video-presentation {
+    padding: 55px 8%;
+    text-align: center;
+    background: #f5e9d0;
+}
+
+.video-presentation video {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    margin: 25px auto;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Images des projets SAE */
+.sae-image {
+    width: 75%;
+    max-width: 650px;
+    margin: 30px auto !important;
+}
+
+.sae-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Galerie photos Erasmus */
+.erasmus-gallery {
+    max-width: 500px;
+    margin: 30px auto !important;
+
+}
+
+}
+
+.erasmus-gallery .row {
+    justify-content: center;
+}
+
+.erasmus-gallery .col-4 {
+    padding: 10px;
+}
+
+.erasmus-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+
+/* Images SAE transversale */
+.sae-image img {
+    max-width: 65%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Images des projets Canva */
+.image.canva-image img {
+    width: auto;
+    max-width: 70%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Réduction des images SAE - version anglaise */
+.sae-image {
+    width: 75%;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.sae-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/* Images SAE - version anglaise uniquement */
+body.english-page #main .image.sae-image {
+    width: 70% !important;
+    max-width: 650px !important;
+    margin: 30px auto !important;
+}
+
+body.english-page #main .image.sae-image img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+}
+body.english-page #main .image.sae-image img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* Réduction des images Canva - version anglaise uniquement */
+body.canva-english #main .image.main {
+    width: 70% !important;
+    max-width: 650px !important;
+    margin: 30px auto !important;
+}
+
+body.canva-english #main .image.main img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+}
